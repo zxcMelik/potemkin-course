@@ -1,10 +1,11 @@
 import React, { useEffect, useState } from 'react';
 import { Link, NavLink, useNavigate } from 'react-router-dom';
-import { Search, Briefcase, User, Menu } from 'lucide-react';
+import { Search, Briefcase, User, Menu, Sun, Moon } from 'lucide-react';
 
 const Header = () => {
   const [user, setUser] = useState(null);
   const navigate = useNavigate();
+  const [theme, setTheme] = useState('system');
 
   useEffect(() => {
     try {
@@ -12,6 +13,15 @@ const Header = () => {
       setUser(raw ? JSON.parse(raw) : null);
     } catch {
       setUser(null);
+    }
+    const saved = localStorage.getItem('studwork_theme');
+    if (saved === 'dark' || saved === 'light') {
+      setTheme(saved);
+      document.documentElement.classList.toggle('dark', saved === 'dark');
+    } else {
+      setTheme('system');
+      const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      document.documentElement.classList.toggle('dark', prefersDark);
     }
   }, []);
 
@@ -21,9 +31,16 @@ const Header = () => {
     navigate('/');
   };
 
+  const toggleTheme = () => {
+    const next = document.documentElement.classList.contains('dark') ? 'light' : 'dark';
+    document.documentElement.classList.toggle('dark', next === 'dark');
+    setTheme(next);
+    localStorage.setItem('studwork_theme', next);
+  };
+
   return (
-    <header className="bg-white border-b border-gray-200 sticky top-0 z-50">
-      <div className="container mx-auto px-4 h-16 flex items-center justify-between">
+    <header className="bg-white/90 backdrop-blur border-b border-gray-200 sticky top-0 z-50">
+      <div className="container mx-auto px-4 h-14 md:h-16 flex items-center justify-between">
         <Link to="/" className="flex items-center gap-2 text-primary font-bold text-xl">
           <Briefcase className="h-6 w-6" />
           <span>StudWork</span>
@@ -50,10 +67,13 @@ const Header = () => {
           </NavLink>
         </nav>
 
-        <div className="flex items-center gap-4">
+        <div className="flex items-center gap-3">
           <Link to="/jobs" className="hidden md:flex items-center gap-2 text-gray-500 hover:text-primary transition-colors">
             <Search className="h-5 w-5" />
           </Link>
+          <button onClick={toggleTheme} className="p-2 rounded text-gray-600 hover:text-primary" title="Сменить тему">
+            {document.documentElement.classList.contains('dark') ? <Sun className="h-5 w-5" /> : <Moon className="h-5 w-5" />}
+          </button>
 
           {user ? (
             <div className="hidden md:flex items-center gap-3">
@@ -61,16 +81,16 @@ const Header = () => {
                 <User className="h-5 w-5" />
                 {user.name || 'Профиль'}
               </Link>
-              <button onClick={handleLogout} className="text-sm font-medium text-gray-600 hover:text-primary px-3 py-2 rounded-md transition-colors">
+              <button onClick={handleLogout} className="text-sm font-medium text-gray-600 hover:text-primary px-3 py-2 rounded transition-colors">
                 Выйти
               </button>
             </div>
           ) : (
             <div className="hidden md:flex items-center gap-3">
-              <Link to="/login" className="text-sm font-medium text-gray-600 hover:text-primary px-3 py-2 rounded-md transition-colors">
+              <Link to="/login" className="text-sm font-medium text-gray-600 hover:text-primary px-3 py-2 rounded transition-colors">
                 Вход
               </Link>
-              <Link to="/register" className="text-sm font-medium bg-primary text-white px-4 py-2 rounded-md hover:bg-blue-600 transition-colors">
+              <Link to="/register" className="text-sm font-medium bg-primary text-white px-4 py-2 rounded hover:bg-blue-600 transition-colors">
                 Регистрация
               </Link>
             </div>
