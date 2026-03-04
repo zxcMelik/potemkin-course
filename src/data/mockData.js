@@ -1,0 +1,86 @@
+export const categories = [
+  { id: 1, name: 'IT и разработка', count: 120, icon: 'Code' },
+  { id: 2, name: 'Дизайн и Арт', count: 85, icon: 'Palette' },
+  { id: 3, name: 'Маркетинг', count: 64, icon: 'Megaphone' },
+  { id: 4, name: 'Продажи', count: 42, icon: 'TrendingUp' },
+  { id: 5, name: 'Финансы', count: 30, icon: 'DollarSign' },
+  { id: 6, name: 'Образование', count: 25, icon: 'BookOpen' },
+];
+
+export const jobs = [
+  {
+    id: 1,
+    title: 'Junior Frontend Developer',
+    company: 'TechCorp',
+    location: 'Москва',
+    salary: 'от 60 000 ₽',
+    salaryFrom: 60000,
+    type: 'Полная занятость',
+    posted: '2 дня назад',
+    description: 'Мы ищем талантливого начинающего разработчика, который хочет развиваться в сфере веб-технологий. Вам предстоит работать с React и TypeScript.',
+    requirements: ['Знание HTML, CSS, JS', 'Опыт с React', 'Желание учиться'],
+    tags: ['Frontend', 'React', 'JavaScript'],
+    categoryId: 1,
+    logo: 'https://ui-avatars.com/api/?name=TC&background=0D8ABC&color=fff'
+  },
+  {
+    id: 2,
+    title: 'Стажер UI/UX Дизайнер',
+    company: 'CreativeStudio',
+    location: 'Санкт-Петербург',
+    salary: 'от 40 000 ₽',
+    salaryFrom: 40000,
+    type: 'Стажировка',
+    posted: 'Сегодня',
+    description: 'Ищем креативного стажера для помощи в создании интерфейсов мобильных приложений. Работа в Figma.',
+    requirements: ['Портфолио', 'Figma', 'Внимание к деталям'],
+    tags: ['UI/UX', 'Figma', 'Design'],
+    categoryId: 2,
+    logo: 'https://ui-avatars.com/api/?name=CS&background=ff5722&color=fff'
+  },
+  {
+    id: 3,
+    title: 'SMM Менеджер',
+    company: 'BrandNew',
+    location: 'Удаленно',
+    salary: 'от 50 000 ₽',
+    salaryFrom: 50000,
+    type: 'Частичная занятость',
+    posted: '1 день назад',
+    description: 'Ведение социальных сетей, создание контента, общение с аудиторией.',
+    requirements: ['Грамотная речь', 'Опыт ведения соцсетей', 'Креативность'],
+    tags: ['SMM', 'Content', 'Marketing'],
+    categoryId: 3,
+    logo: 'https://ui-avatars.com/api/?name=BN&background=4caf50&color=fff'
+  },
+  {
+    id: 4,
+    title: 'Python Backend Developer',
+    company: 'DataSystems',
+    location: 'Новосибирск',
+    salary: 'от 80 000 ₽',
+    salaryFrom: 80000,
+    type: 'Полная занятость',
+    posted: '3 дня назад',
+    description: 'Разработка серверной части веб-приложений на Python/Django.',
+    requirements: ['Python', 'SQL', 'Git'],
+    tags: ['Python', 'Backend', 'Django'],
+    categoryId: 1,
+    logo: 'https://ui-avatars.com/api/?name=DS&background=673ab7&color=fff'
+  },
+  {
+    id: 5,
+    title: 'Ассистент маркетолога',
+    company: 'MarketPro',
+    location: 'Казань',
+    salary: 'от 35 000 ₽',
+    salaryFrom: 35000,
+    type: 'Стажировка',
+    posted: '5 дней назад',
+    description: 'Помощь в проведении маркетинговых исследований и подготовке отчетов.',
+    requirements: ['Excel', 'Аналитический склад ума', 'Ответственность'],
+    tags: ['Analytics', 'Excel', 'Marketing'],
+    categoryId: 3,
+    logo: 'https://ui-avatars.com/api/?name=MP&background=e91e63&color=fff'
+  }
+];

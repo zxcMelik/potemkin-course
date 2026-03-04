@@ -1,0 +1,115 @@
+import React from 'react';
+import { useParams, Link } from 'react-router-dom';
+import { MapPin, Briefcase, Clock, DollarSign, CheckCircle, ArrowLeft } from 'lucide-react';
+import { jobs } from '../data/mockData';
+
+const JobDetails = () => {
+  const { id } = useParams();
+  const job = jobs.find(j => j.id === parseInt(id));
+
+  if (!job) {
+    return (
+      <div className="container mx-auto px-4 py-20 text-center">
+        <h2 className="text-2xl font-bold text-gray-800">Вакансия не найдена</h2>
+        <Link to="/jobs" className="text-primary hover:underline mt-4 inline-block">Вернуться к списку</Link>
+      </div>
+    );
+  }
+
+  return (
+    <div className="bg-slate-50 min-h-screen py-8">
+      <div className="container mx-auto px-4 max-w-5xl">
+        <Link to="/jobs" className="inline-flex items-center text-gray-500 hover:text-primary mb-6 transition-colors">
+          <ArrowLeft className="h-4 w-4 mr-2" />
+          Назад к вакансиям
+        </Link>
+
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+          {/* Main Content */}
+          <div className="lg:col-span-2 space-y-6">
+            <div className="bg-white rounded-xl shadow-sm border border-gray-100 p-8">
+              <div className="flex items-start justify-between mb-6">
+                <div>
+                  <h1 className="text-3xl font-bold text-gray-900 mb-2">{job.title}</h1>
+                  <div className="flex items-center gap-2 text-gray-600 font-medium">
+                    <span className="text-primary">{job.company}</span>
+                    <span>•</span>
+                    <span className="text-sm text-gray-500">{job.posted}</span>
+                  </div>
+                </div>
+                <img 
+                  src={job.logo} 
+                  alt={job.company} 
+                  className="w-16 h-16 rounded-lg object-cover border border-gray-100"
+                />
+              </div>
+
+              <div className="flex flex-wrap gap-4 mb-8 border-b border-gray-100 pb-8">
+                <div className="flex items-center gap-2 text-gray-600 bg-gray-50 px-4 py-2 rounded-lg">
+                  <MapPin className="h-5 w-5 text-gray-400" />
+                  <span>{job.location}</span>
+                </div>
+                <div className="flex items-center gap-2 text-gray-600 bg-gray-50 px-4 py-2 rounded-lg">
+                  <Briefcase className="h-5 w-5 text-gray-400" />
+                  <span>{job.type}</span>
+                </div>
+                <div className="flex items-center gap-2 text-gray-600 bg-gray-50 px-4 py-2 rounded-lg">
+                  <DollarSign className="h-5 w-5 text-gray-400" />
+                  <span>{job.salary}</span>
+                </div>
+              </div>
+
+              <div className="space-y-6">
+                <section>
+                  <h3 className="text-xl font-bold text-gray-900 mb-4">Описание вакансии</h3>
+                  <p className="text-gray-600 leading-relaxed">
+                    {job.description}
+                  </p>
+                </section>
+
+                <section>
+                  <h3 className="text-xl font-bold text-gray-900 mb-4">Требования</h3>
+                  <ul className="space-y-3">
+                    {job.requirements.map((req, index) => (
+                      <li key={index} className="flex items-start gap-3 text-gray-600">
+                        <CheckCircle className="h-5 w-5 text-green-500 shrink-0 mt-0.5" />
+                        <span>{req}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </section>
+              </div>
+            </div>
+          </div>
+
+          {/* Sidebar */}
+          <div className="space-y-6">
+            <div className="bg-white rounded-xl shadow-sm border border-gray-100 p-6 sticky top-24">
+              <h3 className="font-bold text-gray-900 mb-6">Действия</h3>
+              
+              <button className="w-full bg-primary text-white font-semibold py-3 rounded-lg hover:bg-blue-600 transition-colors mb-3 shadow-lg shadow-primary/20">
+                Откликнуться
+              </button>
+              
+              <button className="w-full bg-white border border-gray-300 text-gray-700 font-semibold py-3 rounded-lg hover:bg-gray-50 transition-colors">
+                Сохранить
+              </button>
+
+              <div className="mt-6 pt-6 border-t border-gray-100">
+                <h4 className="font-medium text-gray-900 mb-2">О компании</h4>
+                <p className="text-sm text-gray-500 mb-4">
+                  Ведущая компания в своей отрасли, предоставляющая отличные возможности для роста.
+                </p>
+                <Link to="#" className="text-primary text-sm hover:underline">
+                  Посмотреть все вакансии компании
+                </Link>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default JobDetails;
