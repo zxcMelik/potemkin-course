@@ -41,7 +41,14 @@ const JobCard = ({ job }) => {
           <Link to={`/jobs/${job.id}`} className="block group-hover:text-primary transition-colors">
             <h3 className="font-bold text-lg text-gray-900 mb-1">{job.title}</h3>
           </Link>
-          <p className="text-gray-600 dark:text-slate-300 font-medium text-sm mb-3">{job.company}</p>
+          <div className="flex items-center gap-2 mb-3">
+            <p className="text-gray-600 dark:text-slate-300 font-medium text-sm">{job.company}</p>
+            {typeof job.location === 'string' && job.location.toLowerCase().includes('удал') && (
+              <span className="text-[10px] uppercase tracking-wide bg-emerald-50 dark:bg-emerald-900/30 text-primary px-2 py-0.5 rounded">
+                Удалённо
+              </span>
+            )}
+          </div>
           {job.tags && (
             <div className="flex flex-wrap gap-2 mb-3">
               {job.tags.slice(0, 3).map((t) => (

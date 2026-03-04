@@ -17,6 +17,8 @@ const Jobs = () => {
   const [favSet, setFavSet] = useState(new Set());
   const [page, setPage] = useState(1);
   const pageSize = 10;
+  const [geoError, setGeoError] = useState('');
+  const [showGeoPrompt, setShowGeoPrompt] = useState(false);
 
   useEffect(() => {
     const cp = searchParams.get('category');
@@ -65,6 +67,41 @@ const Jobs = () => {
     }
   }, []);
 
+  useEffect(() => {
+    try {
+      const prompted = localStorage.getItem('studwork_geo_prompted') === '1';
+      setShowGeoPrompt(!prompted);
+    } catch {
+      setShowGeoPrompt(true);
+    }
+  }, []);
+
+  const handleGeolocate = async () => {
+    setGeoError('');
+    try {
+      if (!('geolocation' in navigator)) {
+        setGeoError('Геолокация не поддерживается браузером');
+        return;
+      }
+      await new Promise((resolve, reject) => {
+        navigator.geolocation.getCurrentPosition(resolve, reject, { enableHighAccuracy: false, timeout: 8000 });
+      }).then(async (pos) => {
+        const { latitude, longitude } = pos.coords;
+        const url = `https://nominatim.openstreetmap.org/reverse?format=json&lat=${latitude}&lon=${longitude}`;
+        const res = await fetch(url, { headers: { 'Accept': 'application/json' } });
+        const data = await res.json();
+        const city = data?.address?.city || data?.address?.town || data?.address?.village || data?.address?.state;
+        if (city) setLocationQuery(city);
+      }).catch((err) => {
+        setGeoError('Не удалось определить геолокацию');
+      });
+    } catch {
+      setGeoError('Произошла ошибка геолокации');
+    } finally {
+      try { localStorage.setItem('studwork_geo_prompted', '1'); } catch {}
+      setShowGeoPrompt(false);
+    }
+  };
   useEffect(() => {
     setPage(1);
   }, [searchTerm, selectedCategory, selectedType, locationQuery, minSalary, selectedSpecialty, remoteOnly, favOnly]);
@@ -262,6 +299,15 @@ const Jobs = () => {
 
           {/* Job List */}
           <div className="w-full lg:w-3/4">
+            {showGeoPrompt && (
+              <div className="mb-4 bg-emerald-50 dark:bg-emerald-900/30 border border-emerald-200 dark:border-emerald-800 text-emerald-900 dark:text-emerald-300 px-4 py-3 rounded-lg flex items-center justify-between">
+                <span className="text-sm">Определить ваше местоположение для подстановки города?</span>
+                <div className="flex items-center gap-2">
+                  <button onClick={handleGeolocate} className="text-sm bg-primary text-white px-3 py-1.5 rounded hover:opacity-90">Определить</button>
+                  <button onClick={() => { setShowGeoPrompt(false); try { localStorage.setItem('studwork_geo_prompted', '1'); } catch {} }} className="text-sm px-3 py-1.5 rounded border border-transparent hover:underline">Позже</button>
+                </div>
+              </div>
+            )}
             <div className="bg-white dark:bg-slate-800 p-4 rounded-xl shadow-sm border border-gray-100 dark:border-slate-700 mb-6 flex gap-4">
               <div className="flex-1 flex items-center bg-gray-50 dark:bg-slate-700 px-4 rounded-lg border border-transparent focus-within:border-primary transition-colors">
                 <Search className="text-gray-400 h-5 w-5 mr-3" />
@@ -284,21 +330,7 @@ const Jobs = () => {
                 />
               </div>
               <button
-                onClick={async () => {
-                  try {
-                    if (!('geolocation' in navigator)) return;
-                    await new Promise((resolve, reject) => {
-                      navigator.geolocation.getCurrentPosition(resolve, reject, { enableHighAccuracy: false, timeout: 8000 });
-                    }).then(async (pos) => {
-                      const { latitude, longitude } = pos.coords;
-                      const url = `https://nominatim.openstreetmap.org/reverse?format=json&lat=${latitude}&lon=${longitude}`;
-                      const res = await fetch(url, { headers: { 'Accept': 'application/json' } });
-                      const data = await res.json();
-                      const city = data?.address?.city || data?.address?.town || data?.address?.village || data?.address?.state;
-                      if (city) setLocationQuery(city);
-                    }).catch(() => {});
-                  } catch {}
-                }}
+                onClick={handleGeolocate}
                 className="hidden md:inline-flex items-center gap-2 bg-white dark:bg-slate-700 border border-gray-300 dark:border-slate-600 text-gray-700 dark:text-slate-100 px-4 rounded-lg hover:bg-gray-50"
                 title="Определить местоположение"
               >
@@ -306,6 +338,7 @@ const Jobs = () => {
                 Определить
               </button>
             </div>
+            {geoError && <div className="text-sm text-red-600 mb-4">{geoError}</div>}
 
             <div className="space-y-4">
               {pageJobs.length > 0 ? (

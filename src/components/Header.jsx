@@ -23,6 +23,16 @@ const Header = () => {
       const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
       document.documentElement.classList.toggle('dark', prefersDark);
     }
+    const mq = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)');
+    const listener = (e) => {
+      if (theme === 'system') {
+        document.documentElement.classList.toggle('dark', e.matches);
+      }
+    };
+    if (mq && mq.addEventListener) mq.addEventListener('change', listener);
+    return () => {
+      if (mq && mq.removeEventListener) mq.removeEventListener('change', listener);
+    };
   }, []);
 
   const handleLogout = () => {
@@ -72,7 +82,7 @@ const Header = () => {
             <Search className="h-5 w-5" />
           </Link>
           <button onClick={toggleTheme} className="p-2 rounded text-gray-600 hover:text-primary" title="Сменить тему">
-            {document.documentElement.classList.contains('dark') ? <Sun className="h-5 w-5" /> : <Moon className="h-5 w-5" />}
+            {(theme === 'dark' || (theme === 'system' && document.documentElement.classList.contains('dark'))) ? <Sun className="h-5 w-5" /> : <Moon className="h-5 w-5" />}
           </button>
 
           {user ? (
@@ -90,7 +100,7 @@ const Header = () => {
               <Link to="/login" className="text-sm font-medium text-gray-600 hover:text-primary px-3 py-2 rounded transition-colors">
                 Вход
               </Link>
-              <Link to="/register" className="text-sm font-medium bg-primary text-white px-4 py-2 rounded hover:bg-blue-600 transition-colors">
+              <Link to="/register" className="text-sm font-medium bg-primary text-white px-4 py-2 rounded hover:opacity-90 transition-colors">
                 Регистрация
               </Link>
             </div>
