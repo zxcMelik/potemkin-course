@@ -138,16 +138,47 @@ const Jobs = () => {
   const pageJobs = filteredJobs.slice((page - 1) * pageSize, page * pageSize);
 
   return (
-    <div className="bg-slate-50 dark:bg-slate-900 min-h-screen py-8">
+    <div className="bg-slate-50 min-h-screen py-8">
       <div className="container mx-auto px-4">
-        <h1 className="text-3xl font-bold text-gray-900 dark:text-slate-100 mb-8">Поиск вакансий</h1>
+        {showGeoPrompt && (
+          <div className="mb-6 p-4 bg-white rounded-xl shadow-sm border border-emerald-100 flex items-center justify-between">
+            <div className="flex items-center gap-3">
+              <div className="bg-emerald-50 p-2 rounded-full text-primary">
+                <Locate className="h-5 w-5" />
+              </div>
+              <div>
+                <p className="text-sm font-medium text-gray-900">Определить местоположение?</p>
+                <p className="text-xs text-gray-500">Мы сможем показывать вакансии в вашем городе.</p>
+              </div>
+            </div>
+            <div className="flex items-center gap-2">
+              <button 
+                onClick={() => {
+                  setShowGeoPrompt(false);
+                  try { localStorage.setItem('studwork_geo_prompted', '1'); } catch {}
+                }}
+                className="text-xs text-gray-500 hover:text-gray-700 px-3 py-1.5"
+              >
+                Позже
+              </button>
+              <button 
+                onClick={handleGeolocate}
+                className="text-xs bg-primary text-white px-3 py-1.5 rounded-md hover:opacity-90 transition-colors"
+              >
+                Определить
+              </button>
+            </div>
+          </div>
+        )}
+
+        <h1 className="text-3xl font-bold text-gray-900 mb-8">Поиск вакансий</h1>
 
         <div className="flex flex-col lg:flex-row gap-8">
           {/* Filters Sidebar */}
           <div className="w-full lg:w-1/4 space-y-6">
-            <div className="bg-white dark:bg-slate-800 p-6 rounded-xl shadow-sm border border-gray-100 dark:border-slate-700">
+            <div className="bg-white p-6 rounded-xl shadow-sm border border-gray-100">
               <div className="flex items-center justify-between mb-4">
-                <h3 className="font-bold text-gray-900 dark:text-slate-100 flex items-center gap-2">
+                <h3 className="font-bold text-gray-900 flex items-center gap-2">
                   <Filter className="h-4 w-4" /> Фильтры
                 </h3>
                 <button 
@@ -166,9 +197,9 @@ const Jobs = () => {
               </div>
 
               <div className="mb-6">
-                <h4 className="font-medium text-gray-700 dark:text-slate-300 mb-3">Категория</h4>
+                <h4 className="font-medium text-gray-700 mb-3">Категория</h4>
                 <div className="space-y-2">
-                    <label className="flex items-center gap-2 text-sm text-gray-600 dark:text-slate-400 cursor-pointer">
+                    <label className="flex items-center gap-2 text-sm text-gray-600 cursor-pointer">
                     <input 
                       type="radio" 
                       name="category" 
@@ -179,7 +210,7 @@ const Jobs = () => {
                     Все категории
                   </label>
                   {categories.map(cat => (
-                    <label key={cat.id} className="flex items-center gap-2 text-sm text-gray-600 dark:text-slate-400 cursor-pointer">
+                    <label key={cat.id} className="flex items-center gap-2 text-sm text-gray-600 cursor-pointer">
                       <input 
                         type="radio" 
                         name="category" 
@@ -194,12 +225,12 @@ const Jobs = () => {
               </div>
 
               <div className="mb-6">
-                <h4 className="font-medium text-gray-700 dark:text-slate-300 mb-3">Направление (специальность)</h4>
+                <h4 className="font-medium text-gray-700 mb-3">Направление (специальность)</h4>
                 <div>
                   <select
                     value={selectedSpecialty}
                     onChange={(e) => setSelectedSpecialty(e.target.value)}
-                    className="w-full rounded-lg border border-gray-300 dark:border-slate-600 bg-white dark:bg-slate-700 px-3 py-2 text-sm text-gray-700 dark:text-slate-100"
+                    className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm text-gray-700"
                   >
                     <option value="All">Любое</option>
                     {specialties.map(s => (
@@ -210,9 +241,9 @@ const Jobs = () => {
               </div>
 
               <div className="mb-6">
-                <h4 className="font-medium text-gray-700 dark:text-slate-300 mb-3">Тип занятости</h4>
+                <h4 className="font-medium text-gray-700 mb-3">Тип занятости</h4>
                 <div className="space-y-2">
-                   <label className="flex items-center gap-2 text-sm text-gray-600 dark:text-slate-400 cursor-pointer">
+                   <label className="flex items-center gap-2 text-sm text-gray-600 cursor-pointer">
                     <input 
                       type="radio" 
                       name="type" 
@@ -222,7 +253,7 @@ const Jobs = () => {
                     />
                     Любой
                   </label>
-                  <label className="flex items-center gap-2 text-sm text-gray-600 dark:text-slate-400 cursor-pointer">
+                  <label className="flex items-center gap-2 text-sm text-gray-600 cursor-pointer">
                     <input 
                       type="radio" 
                       name="type" 
@@ -232,7 +263,7 @@ const Jobs = () => {
                     />
                     Полная занятость
                   </label>
-                  <label className="flex items-center gap-2 text-sm text-gray-600 dark:text-slate-400 cursor-pointer">
+                  <label className="flex items-center gap-2 text-sm text-gray-600 cursor-pointer">
                     <input 
                       type="radio" 
                       name="type" 
@@ -242,7 +273,7 @@ const Jobs = () => {
                     />
                     Стажировка
                   </label>
-                   <label className="flex items-center gap-2 text-sm text-gray-600 dark:text-slate-400 cursor-pointer">
+                   <label className="flex items-center gap-2 text-sm text-gray-600 cursor-pointer">
                     <input 
                       type="radio" 
                       name="type" 
@@ -256,7 +287,7 @@ const Jobs = () => {
               </div>
 
               <div>
-                <h4 className="font-medium text-gray-700 dark:text-slate-300 mb-3">Зарплата</h4>
+                <h4 className="font-medium text-gray-700 mb-3">Зарплата</h4>
                 <div className="space-y-2">
                    <input
                      type="range"
@@ -267,15 +298,15 @@ const Jobs = () => {
                      onChange={e => setMinSalary(Number(e.target.value))}
                      className="w-full"
                    />
-                    <div className="flex justify-between text-xs text-gray-500 dark:text-slate-400">
-                      <span>{minSalary.toLocaleString('ru-RU')} ₽+</span>
-                      <span>150 000 ₽</span>
+                   <div className="flex justify-between text-xs text-gray-500">
+                     <span>{minSalary.toLocaleString('ru-RU')} ₽+</span>
+                     <span>150 000 ₽</span>
                    </div>
                 </div>
               </div>
 
-              <div className="mt-6 pt-6 border-t border-gray-100 dark:border-slate-700 space-y-2">
-                <label className="flex items-center gap-2 text-sm text-gray-600 dark:text-slate-400 cursor-pointer">
+              <div className="mt-6 pt-6 border-t border-gray-100 space-y-2">
+                <label className="flex items-center gap-2 text-sm text-gray-600 cursor-pointer">
                   <input
                     type="checkbox"
                     checked={remoteOnly}
@@ -284,7 +315,7 @@ const Jobs = () => {
                   />
                   Только удалённые
                 </label>
-                <label className="flex items-center gap-2 text-sm text-gray-600 dark:text-slate-400 cursor-pointer">
+                <label className="flex items-center gap-2 text-sm text-gray-600 cursor-pointer">
                   <input
                     type="checkbox"
                     checked={favOnly}
@@ -299,39 +330,30 @@ const Jobs = () => {
 
           {/* Job List */}
           <div className="w-full lg:w-3/4">
-            {showGeoPrompt && (
-              <div className="mb-4 bg-emerald-50 dark:bg-emerald-900/30 border border-emerald-200 dark:border-emerald-800 text-emerald-900 dark:text-emerald-300 px-4 py-3 rounded-lg flex items-center justify-between">
-                <span className="text-sm">Определить ваше местоположение для подстановки города?</span>
-                <div className="flex items-center gap-2">
-                  <button onClick={handleGeolocate} className="text-sm bg-primary text-white px-3 py-1.5 rounded hover:opacity-90">Определить</button>
-                  <button onClick={() => { setShowGeoPrompt(false); try { localStorage.setItem('studwork_geo_prompted', '1'); } catch {} }} className="text-sm px-3 py-1.5 rounded border border-transparent hover:underline">Позже</button>
-                </div>
-              </div>
-            )}
-            <div className="bg-white dark:bg-slate-800 p-4 rounded-xl shadow-sm border border-gray-100 dark:border-slate-700 mb-6 flex gap-4">
-              <div className="flex-1 flex items-center bg-gray-50 dark:bg-slate-700 px-4 rounded-lg border border-transparent focus-within:border-primary transition-colors">
+            <div className="bg-white p-4 rounded-xl shadow-sm border border-gray-100 mb-6 flex gap-4">
+              <div className="flex-1 flex items-center bg-gray-50 px-4 rounded-lg border border-transparent focus-within:border-primary transition-colors">
                 <Search className="text-gray-400 h-5 w-5 mr-3" />
                 <input 
                   type="text" 
                   placeholder="Поиск по названию или компании..." 
                   value={searchTerm}
                   onChange={(e) => setSearchTerm(e.target.value)}
-                  className="w-full bg-transparent py-3 focus:outline-none text-gray-800 dark:text-slate-100 placeholder-gray-400"
+                  className="w-full bg-transparent py-3 focus:outline-none text-gray-800 placeholder-gray-400"
                 />
               </div>
-              <div className="w-1/3 hidden md:flex items-center bg-gray-50 dark:bg-slate-700 px-4 rounded-lg border border-transparent focus-within:border-primary transition-colors">
+              <div className="w-1/3 hidden md:flex items-center bg-gray-50 px-4 rounded-lg border border-transparent focus-within:border-primary transition-colors">
                 <MapPin className="text-gray-400 h-5 w-5 mr-3" />
                 <input 
                   type="text" 
                   placeholder="Город" 
                   value={locationQuery}
                   onChange={e => setLocationQuery(e.target.value)}
-                  className="w-full bg-transparent py-3 focus:outline-none text-gray-800 dark:text-slate-100 placeholder-gray-400"
+                  className="w-full bg-transparent py-3 focus:outline-none text-gray-800 placeholder-gray-400"
                 />
               </div>
               <button
                 onClick={handleGeolocate}
-                className="hidden md:inline-flex items-center gap-2 bg-white dark:bg-slate-700 border border-gray-300 dark:border-slate-600 text-gray-700 dark:text-slate-100 px-4 rounded-lg hover:bg-gray-50"
+                className="hidden md:inline-flex items-center gap-2 bg-white border border-gray-300 text-gray-700 px-4 rounded-lg hover:bg-gray-50"
                 title="Определить местоположение"
               >
                 <Locate className="h-5 w-5" />
@@ -346,7 +368,7 @@ const Jobs = () => {
                   <JobCard key={job.id} job={job} />
                 ))
               ) : (
-                <div className="text-center py-12 bg-white dark:bg-slate-800 rounded-xl border border-gray-100 dark:border-slate-700">
+                <div className="text-center py-12 bg-white rounded-xl border border-gray-100">
                   <p className="text-gray-500 text-lg">Вакансии не найдены</p>
                   <button 
                     onClick={() => {
