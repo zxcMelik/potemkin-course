@@ -140,14 +140,14 @@ const Jobs = () => {
   return (
     <div className="bg-slate-50 dark:bg-slate-900 min-h-screen py-8">
       <div className="container mx-auto px-4">
-        <h1 className="text-3xl font-bold text-gray-900 mb-8">Поиск вакансий</h1>
+        <h1 className="text-3xl font-bold text-gray-900 dark:text-slate-100 mb-8">Поиск вакансий</h1>
 
         <div className="flex flex-col lg:flex-row gap-8">
           {/* Filters Sidebar */}
           <div className="w-full lg:w-1/4 space-y-6">
             <div className="bg-white dark:bg-slate-800 p-6 rounded-xl shadow-sm border border-gray-100 dark:border-slate-700">
               <div className="flex items-center justify-between mb-4">
-                <h3 className="font-bold text-gray-900 flex items-center gap-2">
+                <h3 className="font-bold text-gray-900 dark:text-slate-100 flex items-center gap-2">
                   <Filter className="h-4 w-4" /> Фильтры
                 </h3>
                 <button 
@@ -166,9 +166,9 @@ const Jobs = () => {
               </div>
 
               <div className="mb-6">
-                <h4 className="font-medium text-gray-700 mb-3">Категория</h4>
+                <h4 className="font-medium text-gray-700 dark:text-slate-300 mb-3">Категория</h4>
                 <div className="space-y-2">
-                  <label className="flex items-center gap-2 text-sm text-gray-600 cursor-pointer">
+                    <label className="flex items-center gap-2 text-sm text-gray-600 dark:text-slate-400 cursor-pointer">
                     <input 
                       type="radio" 
                       name="category" 
@@ -179,7 +179,7 @@ const Jobs = () => {
                     Все категории
                   </label>
                   {categories.map(cat => (
-                    <label key={cat.id} className="flex items-center gap-2 text-sm text-gray-600 cursor-pointer">
+                    <label key={cat.id} className="flex items-center gap-2 text-sm text-gray-600 dark:text-slate-400 cursor-pointer">
                       <input 
                         type="radio" 
                         name="category" 
@@ -194,12 +194,12 @@ const Jobs = () => {
               </div>
 
               <div className="mb-6">
-                <h4 className="font-medium text-gray-700 mb-3">Направление (специальность)</h4>
+                <h4 className="font-medium text-gray-700 dark:text-slate-300 mb-3">Направление (специальность)</h4>
                 <div>
                   <select
                     value={selectedSpecialty}
                     onChange={(e) => setSelectedSpecialty(e.target.value)}
-                    className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm text-gray-700"
+                    className="w-full rounded-lg border border-gray-300 dark:border-slate-600 bg-white dark:bg-slate-700 px-3 py-2 text-sm text-gray-700 dark:text-slate-100"
                   >
                     <option value="All">Любое</option>
                     {specialties.map(s => (
@@ -210,9 +210,9 @@ const Jobs = () => {
               </div>
 
               <div className="mb-6">
-                <h4 className="font-medium text-gray-700 mb-3">Тип занятости</h4>
+                <h4 className="font-medium text-gray-700 dark:text-slate-300 mb-3">Тип занятости</h4>
                 <div className="space-y-2">
-                   <label className="flex items-center gap-2 text-sm text-gray-600 cursor-pointer">
+                   <label className="flex items-center gap-2 text-sm text-gray-600 dark:text-slate-400 cursor-pointer">
                     <input 
                       type="radio" 
                       name="type" 
@@ -222,7 +222,7 @@ const Jobs = () => {
                     />
                     Любой
                   </label>
-                  <label className="flex items-center gap-2 text-sm text-gray-600 cursor-pointer">
+                  <label className="flex items-center gap-2 text-sm text-gray-600 dark:text-slate-400 cursor-pointer">
                     <input 
                       type="radio" 
                       name="type" 
@@ -232,7 +232,7 @@ const Jobs = () => {
                     />
                     Полная занятость
                   </label>
-                  <label className="flex items-center gap-2 text-sm text-gray-600 cursor-pointer">
+                  <label className="flex items-center gap-2 text-sm text-gray-600 dark:text-slate-400 cursor-pointer">
                     <input 
                       type="radio" 
                       name="type" 
@@ -242,7 +242,7 @@ const Jobs = () => {
                     />
                     Стажировка
                   </label>
-                   <label className="flex items-center gap-2 text-sm text-gray-600 cursor-pointer">
+                   <label className="flex items-center gap-2 text-sm text-gray-600 dark:text-slate-400 cursor-pointer">
                     <input 
                       type="radio" 
                       name="type" 
@@ -256,7 +256,7 @@ const Jobs = () => {
               </div>
 
               <div>
-                <h4 className="font-medium text-gray-700 mb-3">Зарплата</h4>
+                <h4 className="font-medium text-gray-700 dark:text-slate-300 mb-3">Зарплата</h4>
                 <div className="space-y-2">
                    <input
                      type="range"
@@ -267,15 +267,15 @@ const Jobs = () => {
                      onChange={e => setMinSalary(Number(e.target.value))}
                      className="w-full"
                    />
-                   <div className="flex justify-between text-xs text-gray-500">
-                     <span>{minSalary.toLocaleString('ru-RU')} ₽+</span>
-                     <span>150 000 ₽</span>
+                    <div className="flex justify-between text-xs text-gray-500 dark:text-slate-400">
+                      <span>{minSalary.toLocaleString('ru-RU')} ₽+</span>
+                      <span>150 000 ₽</span>
                    </div>
                 </div>
               </div>
 
-              <div className="mt-6 pt-6 border-t border-gray-100 space-y-2">
-                <label className="flex items-center gap-2 text-sm text-gray-600 cursor-pointer">
+              <div className="mt-6 pt-6 border-t border-gray-100 dark:border-slate-700 space-y-2">
+                <label className="flex items-center gap-2 text-sm text-gray-600 dark:text-slate-400 cursor-pointer">
                   <input
                     type="checkbox"
                     checked={remoteOnly}
@@ -284,7 +284,7 @@ const Jobs = () => {
                   />
                   Только удалённые
                 </label>
-                <label className="flex items-center gap-2 text-sm text-gray-600 cursor-pointer">
+                <label className="flex items-center gap-2 text-sm text-gray-600 dark:text-slate-400 cursor-pointer">
                   <input
                     type="checkbox"
                     checked={favOnly}

@@ -14,20 +14,21 @@ const Header = () => {
     } catch {
       setUser(null);
     }
-    const saved = localStorage.getItem('studwork_theme');
-    if (saved === 'dark' || saved === 'light') {
-      setTheme(saved);
-      document.documentElement.classList.toggle('dark', saved === 'dark');
-    } else {
-      setTheme('system');
-      const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-      document.documentElement.classList.toggle('dark', prefersDark);
+    let saved = localStorage.getItem('studwork_theme_v2');
+    if (!saved) {
+      saved = 'light';
+      localStorage.setItem('studwork_theme_v2', 'light');
     }
+    setTheme(saved);
+    document.documentElement.classList.toggle('dark', saved === 'dark');
     const mq = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)');
     const listener = (e) => {
-      if (theme === 'system') {
-        document.documentElement.classList.toggle('dark', e.matches);
-      }
+      try {
+        const current = localStorage.getItem('studwork_theme_v2');
+        if (!current || current === 'system') {
+          document.documentElement.classList.toggle('dark', e.matches);
+        }
+      } catch {}
     };
     if (mq && mq.addEventListener) mq.addEventListener('change', listener);
     return () => {
@@ -45,7 +46,7 @@ const Header = () => {
     const next = document.documentElement.classList.contains('dark') ? 'light' : 'dark';
     document.documentElement.classList.toggle('dark', next === 'dark');
     setTheme(next);
-    localStorage.setItem('studwork_theme', next);
+    localStorage.setItem('studwork_theme_v2', next);
   };
 
   return (

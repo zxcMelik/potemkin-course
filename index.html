@@ -5,17 +5,7 @@
     <link rel="icon" type="image/svg+xml" href="/vite.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>StudWork - Платформа поиска вакансий для студентов</title>
-    <script>
-      (function () {
-        try {
-          var saved = localStorage.getItem('studwork_theme');
-          var prefers = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-          var enableDark = saved ? saved === 'dark' : prefers;
-          if (enableDark) document.documentElement.classList.add('dark');
-          else document.documentElement.classList.remove('dark');
-        } catch (e) {}
-      })();
-    </script>
+
   </head>
   <body>
     <div id="root"></div>
